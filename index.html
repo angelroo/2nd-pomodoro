@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POMODORO</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main class="timer">
+    <!-- 카드 윗변에 매달린 랜디(검은 강아지) 일러스트: 머리는 윗변 뒤, 앞발은 윗변 앞 -->
+    <svg class="mascot" viewBox="0 0 200 165" role="img" aria-label="카드 위에 매달린 검은 강아지 랜디 일러스트">
+      <defs>
+        <clipPath id="above-edge">
+          <rect x="0" y="0" width="200" height="140"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#above-edge)">
+        <path d="M52 58 L40 24 L78 46 Z" fill="#2a2f3d"/>
+        <path d="M148 58 L160 24 L122 46 Z" fill="#2a2f3d"/>
+        <ellipse cx="100" cy="100" rx="62" ry="58" fill="#2a2f3d"/>
+        <ellipse cx="100" cy="124" rx="34" ry="22" fill="#3a4152"/>
+        <ellipse cx="100" cy="112" rx="12" ry="8" fill="#0d0f14"/>
+        <circle cx="76" cy="88" r="7" fill="#f5f6f8"/>
+        <circle cx="124" cy="88" r="7" fill="#f5f6f8"/>
+        <circle cx="77" cy="89" r="3.5" fill="#0d0f14"/>
+        <circle cx="125" cy="89" r="3.5" fill="#0d0f14"/>
+        <path d="M88 130 Q100 138 112 130" stroke="#0d0f14" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="60" cy="146" rx="20" ry="13" fill="#2a2f3d"/>
+      <ellipse cx="140" cy="146" rx="20" ry="13" fill="#2a2f3d"/>
+      <path d="M53 149 v6 M60 150 v7 M67 149 v6 M133 149 v6 M140 150 v7 M147 149 v6"
+            stroke="#0d0f14" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <h1 class="timer__title">POMODORO</h1>
+
+    <p class="timer__time" id="time" aria-label="남은 시간">10:00</p>
+
+    <div class="timer__controls">
+      <button type="button" class="btn btn--primary" onclick="startTimer()">시작</button>
+      <button type="button" class="btn" onclick="stopTimer()">정지</button>
+      <button type="button" class="btn" onclick="resetTimer()">초기화</button>
+    </div>
+
+    <button type="button" class="btn-settings" aria-label="설정" onclick="toggleSettings()">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+
+    <div class="settings" id="settings" hidden>
+      <span class="settings__label">타이머 시간</span>
+      <div class="settings__fields">
+        <label class="settings__field">
+          <input class="settings__input" id="minutes-input" type="number" min="0" max="180" step="1" value="10">
+          <span>분</span>
+        </label>
+        <label class="settings__field">
+          <input class="settings__input" id="seconds-input" type="number" min="0" max="59" step="1" value="0">
+          <span>초</span>
+        </label>
+      </div>
+      <p class="settings__error" id="settings-error" hidden>분은 0~180, 초는 0~59 사이의 정수로 입력해 주세요. (최소 1초)</p>
+      <div class="settings__row">
+        <span class="settings__label">소리</span>
+        <button type="button" class="btn-mute" id="mute-btn" aria-pressed="false" onclick="toggleMute()">🔊 켜짐</button>
+      </div>
+      <div class="settings__actions">
+        <button type="button" class="btn btn--primary" onclick="saveSettings()">저장</button>
+        <button type="button" class="btn" onclick="closeSettings()">취소</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
